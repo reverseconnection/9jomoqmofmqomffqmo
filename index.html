@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>soon</title>
+<link rel="icon" href="https://cdn.discordapp.com/attachments/1413202305347485786/1417572801430421524/359ad446ac1e08b281c21a008c52710d-modified.png?ex=68caf90d&is=68c9a78d&hm=49b375d333568f6a810862b71329236057f34bedefe43144165accd9372b3b39&" type="image/png" />
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+  :root {
+    --border-glass: rgba(0, 170, 255, 0.4);
+  }
+
+  body {
+    margin: 0px;
+    background-color: black;
+    font-family: Arial, Helvetica, sans-serif;
+    color: white;
+    overflow: hidden;
+    cursor: url('https://cdn.discordapp.com/attachments/1413202305347485786/1417595368123928686/359ad446ac1e08b281c21a008c52710d-modified_1.png?ex=68cb0e11&is=68c9bc91&hm=4b3a0b0726c676d6e19f64218d42ccf9b9c221f440d7427e9c8a2ce6eefa8159&') 16 16, auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+  }
+
+  #countdown {
+    display: flex;
+    font-size: 2.5rem;
+    font-family: Arial, Helvetica, sans-serif;
+    text-align: center;
+    gap: 2.5rem;
+    user-select: none;
+    color: white;
+    padding: 20px 40px;
+    max-width: 90vw;
+    border-radius: 20px;
+    background: linear-gradient(180deg, rgba(0,170,255,0.12), rgba(0,170,255,0.05));
+    border: 1px solid var(--border-glass);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 8px 32px 0 rgba(0,170,255,0.1);
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  #countdown > div {
+    min-width: 60px;
+  }
+
+  #countdown span {
+    display: block;
+    font-size: 3rem;
+  }
+
+  #countdown div div {
+    margin-top: 5px;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    color: rgba(255,255,255,0.6);
+  }
+
+  .logo {
+    width: 128px;
+    height: 128px;
+    margin-bottom: 25px;
+    border-radius: 50%;
+    object-fit: contain;
+    animation: pulse 2.5s ease-in-out infinite alternate;
+  }
+
+  @keyframes pulse {
+    0% { opacity: 0.2; }
+    100% { opacity: 1; }
+  }
+</style>
+</head>
+
+<body>
+
+  <img
+    src="https://media.discordapp.net/attachments/1413202305347485786/1417572801430421524/359ad446ac1e08b281c21a008c52710d-modified.png?ex=68caf90d&is=68c9a78d&hm=49b375d333568f6a810862b71329236057f34bedefe43144165accd9372b3b39&=&format=webp&quality=lossless"
+    alt="logo"
+    class="logo"
+    loading="lazy"
+  />
+
+  <div id="countdown" aria-live="polite">
+    <div>
+      <span id="days">00</span>
+      <div>DAYS</div>
+    </div>
+    <div>
+      <span id="hours">00</span>
+      <div>HOURS</div>
+    </div>
+    <div>
+      <span id="minutes">00</span>
+      <div>MINUTES</div>
+    </div>
+    <div>
+      <span id="seconds">00</span>
+      <div>SECONDS</div>
+    </div>
+  </div>
+
+  <audio id="bgMusic" src="music.mp3" autoplay muted loop playsinline></audio>
+
+  <script>
+    var target = new Date("Sep 21, 2025 20:00:00").getTime();
+
+    var daysSpan = document.getElementById("days");
+    var hoursSpan = document.getElementById("hours");
+    var minutesSpan = document.getElementById("minutes");
+    var secondsSpan = document.getElementById("seconds");
+
+    function updateTimer() {
+      var now = new Date().getTime();
+      var diff = target - now;
+
+      if (diff <= 0) {
+        daysSpan.textContent = "00";
+        hoursSpan.textContent = "00";
+        minutesSpan.textContent = "00";
+        secondsSpan.textContent = "00";
+        return;
+      }
+
+      var days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      var hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      var mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      var secs = Math.floor((diff % (1000 * 60)) / 1000);
+
+      daysSpan.textContent = (days < 10 ? "0" + days : days);
+      hoursSpan.textContent = (hours < 10 ? "0" + hours : hours);
+      minutesSpan.textContent = (mins < 10 ? "0" + mins : mins);
+      secondsSpan.textContent = (secs < 10 ? "0" + secs : secs);
+    }
+
+    setInterval(updateTimer, 1000);
+    updateTimer();
+
+    var bgMusic = document.getElementById("bgMusic");
+    window.addEventListener("DOMContentLoaded", function() {
+      bgMusic.play().catch(function() {});
+    });
+
+    function enableSound() {
+      if(bgMusic.muted) {
+        bgMusic.muted = false;
+        bgMusic.volume = 1;
+        bgMusic.play().catch(function(){});
+        document.removeEventListener("click", enableSound);
+        document.removeEventListener("touchstart", enableSound);
+      }
+    }
+
+    document.addEventListener("click", enableSound);
+    document.addEventListener("touchstart", enableSound);
+  </script>
+
+</body>
+</html>
